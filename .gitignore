@@ -1,0 +1,11 @@
+# Yerel çalışma dosyaları (yayına ve repoya girmez)
+_kaynak/
+DURUM.md
+
+# Sistem dosyaları
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Vercel
+.vercel/
