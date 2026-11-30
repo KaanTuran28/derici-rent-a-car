@@ -20,7 +20,12 @@ assets/img/og.jpg   Paylaşım önizleme görseli
 ## Düzenleme
 
 - **Telefon / WhatsApp:** `index.html` içinde `0541 806 23 27`, `+905418062327` ve `905418062327` geçen yerleri değiştirin. WhatsApp numarası `<body data-whatsapp="...">` özelliğinde de var; form ve araç düğmeleri numarayı buradan alır.
-- **Araç eklemek:** Şeffaf arka planlı fotoğrafı `assets/img/araclar/` klasörüne koyun. `index.html` içinde `id="aracListe"` listesine bir düğme kopyalayıp `data-ad`, `data-vites`, `data-yakit`, `data-yil`, `data-img` ve `data-w` (görselin piksel genişliği) değerlerini değiştirin. Formdaki araç listesi kendiliğinden güncellenir.
+- **Araç eklemek:** Fotoğrafı diğerleriyle aynı biçimde hazırlayıp `assets/img/araclar/` klasörüne WebP olarak koyun:
+  - 1200×600 px şeffaf tuval olmalı ve araç yatayda ortada durmalı.
+  - Tekerleklerin alt kenarı y=552 px hizasında olmalı. Aracın kendisi en fazla 1060×500 px yer kaplamalı.
+  - Gölge görselin içine çizilmeli; CSS gölge eklemiyor.
+
+  Sonra `index.html` içinde `id="aracListe"` listesine bir düğme kopyalayın. `data-ad`, `data-vites`, `data-yakit`, `data-yil` ve `data-img` değerlerini değiştirin. `data-yon` değerini aracın burnu sağa bakıyorsa `sag`, sola bakıyorsa `sol` yapın; araç sahneye bu yöne giderek girer. Formdaki araç listesi kendiliğinden güncellenir.
 - **Adres ve harita:** `index.html` içinde iletişim bölümü ve `<iframe>` adresindeki `q=` değeri.
 
 ## Yayına alma

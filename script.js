@@ -88,11 +88,11 @@ const el = (id) => document.getElementById(id);
 let secili = 0;
 let sayac = 0;
 
-const gorselGenisligi = (t) => Math.min(Math.round(Number(t.dataset.w) * 1.5), 620);
+// Araç ileri giderken ekranda hangi yöne ilerler: sağa bakan +1, sola bakan -1
+const yonu = (t) => (t.dataset.yon === 'sag' ? 1 : -1);
 const aracMesaji = (t) => `Merhaba, ${t.dataset.ad} için fiyat almak istiyorum. Alış tarihi: , İade tarihi: `;
 
 el('sahneToplam').textContent = sekmeler.length;
-aracKutu.querySelector('img').style.setProperty('--w', `${gorselGenisligi(sekmeler[0])}px`);
 
 function bilgiyiYaz(t, i) {
   el('sahneSira').textContent = i + 1;
@@ -111,11 +111,12 @@ function listeyiKaydir(t) {
   else liste.scrollTo({ top: t.offsetTop - (liste.clientHeight - t.offsetHeight) / 2, behavior: davranis });
 }
 
-async function aracSec(i, yon) {
+async function aracSec(i) {
   i = (i + sekmeler.length) % sekmeler.length;
   if (i === secili) return;
   const t = sekmeler[i];
-  const dir = yon ?? (i > secili ? 1 : -1);
+  const eskiYon = yonu(sekmeler[secili]);
+  const yeniYon = yonu(t);
   secili = i;
   const benim = ++sayac;
 
@@ -129,7 +130,8 @@ async function aracSec(i, yon) {
   const yeni = new Image();
   yeni.alt = '';
   yeni.src = t.dataset.img;
-  yeni.style.setProperty('--w', `${gorselGenisligi(t)}px`);
+  yeni.width = 1200;
+  yeni.height = 600;
   try { await yeni.decode(); } catch (_) { /* yine de göster */ }
   if (benim !== sayac) return; // bu arada başka araç seçildi
 
@@ -139,20 +141,21 @@ async function aracSec(i, yon) {
 
   if (azHareket.matches || !yeni.animate) { if (eski) eski.remove(); return; }
 
-  seritler.classList.remove('is-moving');
+  // kamera aracı izliyormuş gibi yol, aracın tersine akar
+  seritler.classList.remove('is-moving', 'is-moving-ters');
   void seritler.offsetWidth;
-  seritler.classList.add('is-moving');
+  seritler.classList.add(yeniYon < 0 ? 'is-moving' : 'is-moving-ters');
 
   if (eski) {
     eski.animate(
-      [{ transform: 'translateX(0)', opacity: 1 }, { transform: `translateX(${-dir * 70}%)`, opacity: 0 }],
+      [{ transform: 'translateX(0)', opacity: 1 }, { transform: `translateX(${eskiYon * 70}%)`, opacity: 0 }],
       { duration: 520, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }
     ).finished.then(() => eski.remove()).catch(() => {});
   }
   yeni.animate(
     [
-      { transform: `translateX(${dir * 80}%)`, opacity: 0 },
-      { transform: `translateX(${-dir * 2}%)`, opacity: 1, offset: 0.82 },
+      { transform: `translateX(${-yeniYon * 80}%)`, opacity: 0 },
+      { transform: `translateX(${yeniYon * 2}%)`, opacity: 1, offset: 0.82 },
       { transform: 'translateX(0)', opacity: 1 },
     ],
     { duration: 950, delay: 140, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' }
@@ -172,8 +175,8 @@ liste.addEventListener('keydown', (e) => {
   aracSec(n);
   sekmeler[n].focus({ preventScroll: true });
 });
-el('oncekiArac').addEventListener('click', () => aracSec(secili - 1, -1));
-el('sonrakiArac').addEventListener('click', () => aracSec(secili + 1, 1));
+el('oncekiArac').addEventListener('click', () => aracSec(secili - 1));
+el('sonrakiArac').addEventListener('click', () => aracSec(secili + 1));
 window.addEventListener('load', () => sekmeler.forEach((t) => { const im = new Image(); im.src = t.dataset.img; }));
 
 /* ---------- hızlı fiyat formu ---------- */
