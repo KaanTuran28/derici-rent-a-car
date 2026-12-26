@@ -1,6 +1,6 @@
-# Derici Rent A Car, Amasya
+# Derici Rent A Car, Tokat Erbaa
 
-Amasya merkez ve ilçelerinde araç kiralama, filo kiralama ve havalimanı transferi yapan Derici Rent A Car'ın web sitesi.
+Tokat Erbaa’da araç kiralama, filo kiralama ve havalimanı transferi yapan Derici Rent A Car'ın web sitesi.
 
 Tek sayfalık statik bir sitedir (HTML, CSS, JavaScript). Derleme adımı, sunucu tarafı kod ya da veritabanı yoktur. Vercel'de ve PHP/Apache/Nginx çalıştıran her hosting panelinde aynı dosyalarla çalışır.
 
@@ -9,12 +9,12 @@ Tek sayfalık statik bir sitedir (HTML, CSS, JavaScript). Derleme adımı, sunuc
 ```
 index.html          Sayfanın tamamı
 style.css           Tasarım
-script.js           Araç seçici, hızlı fiyat formu, videolar, transfer haritası
+script.js           Kiralama formu, WhatsApp bağlantıları, transfer videosu ve haritası
 vercel.json         Vercel önbellek ve güvenlik başlıkları
-assets/video/       Giriş, transfer ve hakkımızda videoları + kapak görselleri
+assets/video/       Transfer bölümünün videosu + kapak görseli
 assets/img/araclar/ Araç fotoğrafları (WebP, şeffaf arka plan)
 assets/img/marka/   Amblem ve favicon
-assets/img/og.jpg   Paylaşım önizleme görseli
+assets/img/og-erbaa.jpg Paylaşım önizleme görseli
 ```
 
 ## Düzenleme
@@ -25,7 +25,7 @@ assets/img/og.jpg   Paylaşım önizleme görseli
   - Tekerleklerin alt kenarı y=552 px hizasında olmalı. Aracın kendisi en fazla 1060×500 px yer kaplamalı.
   - Gölge görselin içine çizilmeli; CSS gölge eklemiyor.
 
-  Sonra `index.html` içinde `id="aracListe"` listesine bir düğme kopyalayın. `data-ad`, `data-vites`, `data-yakit`, `data-yil` ve `data-img` değerlerini değiştirin. `data-yon` değerini aracın burnu sağa bakıyorsa `sag`, sola bakıyorsa `sol` yapın; araç sahneye bu yöne giderek girer. Formdaki araç listesi kendiliğinden güncellenir.
+  Sonra `index.html` içinde bir `<li class="car">` kartını kopyalayıp fotoğrafı, adı, özellikleri ve düğmedeki `data-sec` değerini değiştirin. Aynı adı formdaki `name="arac"` listesine de `<option>` olarak ekleyin.
 - **Adres ve harita:** `index.html` içinde iletişim bölümü ve `<iframe>` adresindeki `q=` değeri.
 
 ## Yayına alma
@@ -36,7 +36,7 @@ assets/img/og.jpg   Paylaşım önizleme görseli
 
 ## Görsel kaynakları
 
-- Videolar Pexels lisansıyla kullanılmıştır: Amasya drone çekimleri **Okan Demiray**, yol videosu **Andreas Berget**.
+- Videolar Pexels lisansıyla kullanılmıştır: yol videosu **Andreas Berget**.
 - Araç fotoğrafları ve logo firmanın önceki web sitesinden alınmıştır.
 
 Firma bilgileri, logo ve araç fotoğrafları Derici Rent A Car'a aittir. Bu repo açık kaynak lisansıyla paylaşılmamıştır.
