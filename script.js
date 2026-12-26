@@ -33,7 +33,7 @@ form.addEventListener('submit', (e) => {
     : aHata ? 'Alış tarihi geçmişte olamaz.'
     : iHata ? 'İade tarihi alış tarihinden önce olamaz.' : '';
   if (hata.textContent) { (aHata ? form.alis : form.iade).focus(); return; }
-  const link = wa(`Merhaba, araç kiralamak istiyorum.\nTeslim yeri: ${form.yer.value}\nAlış: ${tr(a)}\nİade: ${tr(i)}\nAraç: ${form.arac.value || 'Fark etmez'}`);
+  const link = wa(`Merhaba, araç kiralamak istiyorum.\nAlış: ${tr(a)}\nİade: ${tr(i)}\nAraç: ${form.arac.value || 'Fark etmez'}`);
   const p = window.open(link, '_blank');
   if (p) p.opener = null; else location.href = link;
 });
@@ -45,11 +45,21 @@ $$('[data-sec]').forEach((b) => b.addEventListener('click', () => {
   form.alis.focus({ preventScroll: true });
 }));
 
-/* transfer: görününce video oynar, rotalar çizilir */
-const transfer = document.getElementById('transfer');
-const video = transfer.querySelector('video');
-const az = matchMedia('(prefers-reduced-motion: reduce)');
-new IntersectionObserver(([g]) => {
-  if (g.isIntersecting) transfer.classList.add('is-drawn');
-  if (g.isIntersecting && !az.matches) video.play().catch(() => {}); else video.pause();
-}, { threshold: 0.2 }).observe(transfer);
+/* giriş videosu: ekrandayken oynar, düğmeyle durur; "hareketi azalt" açıksa durur halde başlar */
+const video = document.getElementById('girisVideo');
+const durdur = document.getElementById('durdur');
+let durdu = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let gorunur = true;
+function videoyuUygula() {
+  if (durdu || !gorunur) video.pause();
+  else {
+    const p = video.play();
+    /* pil tasarrufu gibi nedenlerle tarayıcı izin vermezse kapak resmi kalır, düğme "oynat" olur */
+    if (p) p.catch((e) => { if (e.name === 'NotAllowedError') { durdu = true; videoyuUygula(); } });
+  }
+  durdur.classList.toggle('durdu', durdu);
+  durdur.setAttribute('aria-label', durdu ? 'Videoyu oynat' : 'Videoyu durdur');
+}
+durdur.addEventListener('click', () => { durdu = !durdu; videoyuUygula(); });
+video.muted = true;
+new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; videoyuUygula(); }).observe(video);

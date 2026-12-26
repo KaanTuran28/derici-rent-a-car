@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Derici Rent A Car | Tokat Erbaa Araç Kiralama</title>
-<meta name="description" content="Tokat Erbaa’da günlük, haftalık, aylık ve yıllık araç kiralama. Şirketlere filo kiralama, Merzifon ve Samsun havalimanı transferi. 0541 806 23 27">
+<meta name="description" content="Tokat Erbaa’da günlük, haftalık, aylık ve yıllık araç kiralama. Şirketlere filo kiralama. 0541 806 23 27">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="Derici Rent A Car | Tokat Erbaa Araç Kiralama">
-<meta property="og:description" content="Erbaa’da araç kiralama, filo kiralama ve havalimanı transferi.">
+<meta property="og:description" content="Erbaa’da günlük, haftalık, aylık ve yıllık araç kiralama.">
 <meta property="og:image" content="https://derici-rent-a-car-puce.vercel.app/assets/img/og-erbaa.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","name":"Derici Rent A Car","telephone":"+905418062327","email":"info@amasyarentacar.net","address":{"@type":"PostalAddress","streetAddress":"Şamlar Mah. Zübeyde Hanım Cad. No: 33/A","addressLocality":"Amasya","addressCountry":"TR"},"areaServed":["Erbaa","Tokat"]}</script>
-<meta name="theme-color" content="#FFC61A">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","name":"Derici Rent A Car","telephone":"+905418062327","email":"info@amasyarentacar.net","address":{"@type":"PostalAddress","streetAddress":"Şamlar Mah. Zübeyde Hanım Cad. No: 33/A","addressLocality":"Amasya","addressCountry":"TR"},"areaServed":"Erbaa, Tokat"}</script>
+<meta name="theme-color" content="#1B2026">
 <link rel="icon" type="image/png" href="assets/img/marka/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="style.css">
 </head>
 <body data-whatsapp="905418062327">
@@ -25,30 +26,26 @@
   <div class="wrap top__in">
     <a class="brand" href="#"><span class="brand__mark"><img src="assets/img/marka/amblem.png" alt="" width="102" height="102"></span><span class="brand__name">Derici Rent A Car</span></a>
     <nav class="nav" id="nav" aria-label="Ana menü">
-      <a href="#araclar">Araçlar</a><a href="#nasil">Nasıl kiralanır</a><a href="#transfer">Transfer</a><a href="#iletisim">İletişim</a>
+      <a href="#araclar">Araçlar</a><a href="#nasil">Nasıl kiralanır</a><a href="#iletisim">İletişim</a>
     </nav>
-    <a class="btn btn--black top__tel" href="tel:+905418062327">0541 806 23 27</a>
+    <a class="btn btn--yellow top__tel" href="tel:+905418062327">0541 806 23 27</a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menü</button>
   </div>
 </header>
 
 <main>
   <section class="hero" aria-labelledby="baslik">
+    <video id="girisVideo" muted loop playsinline preload="auto" poster="assets/video/giris.jpg" aria-hidden="true"><source src="assets/video/giris.mp4" type="video/mp4"></video>
     <div class="wrap hero__copy">
       <h1 id="baslik">Erbaa’da kiralık araç</h1>
       <p>Günlük, haftalık, aylık ya da yıllık kiralayın. Tarihinizi seçin, fiyatı WhatsApp’tan alın.</p>
     </div>
-    <div class="lineup" aria-hidden="true">
-      <img class="lineup__l" src="assets/img/araclar/civic.webp?v=2" alt="" width="1200" height="600">
-      <img class="lineup__r" src="assets/img/araclar/megane.webp?v=2" alt="" width="1200" height="600">
-      <img class="lineup__c" src="assets/img/araclar/egea.webp?v=2" alt="" width="1200" height="600" fetchpriority="high">
-    </div>
+    <button class="durdur" id="durdur" type="button" aria-label="Videoyu durdur"></button>
     <div class="hero__road">
       <form class="wrap book" id="form" novalidate aria-label="Araç kiralama formu">
-        <label><span>Teslim yeri</span><select name="yer"><option>Erbaa</option><option>Tokat</option><option>Merzifon Havalimanı</option><option>Samsun Havalimanı</option></select></label>
         <label><span>Alış tarihi</span><input type="date" name="alis" required></label>
         <label><span>İade tarihi</span><input type="date" name="iade" required></label>
-        <label><span>Araç</span><select name="arac"><option value="">Fark etmez</option><option>Fiat Egea</option><option>Renault Megane</option><option>Hyundai Elantra</option><option>Renault Clio 5</option><option>BMW 320d</option><option>Renault Clio</option><option>Honda Civic</option><option>Range Rover</option><option>Kia Rio</option><option>Volkswagen Golf</option></select></label>
+        <label class="book__arac"><span>Araç</span><select name="arac"><option value="">Fark etmez</option><option>Fiat Egea</option><option>Renault Megane</option><option>Hyundai Elantra</option><option>Renault Clio 5</option><option>BMW 320d</option><option>Renault Clio</option><option>Honda Civic</option><option>Range Rover</option><option>Kia Rio</option><option>Volkswagen Golf</option></select></label>
         <button class="btn btn--wa" type="submit">WhatsApp’tan fiyat al</button>
         <p class="book__err" id="hata" role="alert"></p>
       </form>
@@ -128,30 +125,14 @@
     <div class="wrap">
       <h2 id="nasil-b">Üç adımda aracınız hazır</h2>
       <ol class="steps">
-        <li><h3>Aracı ve tarihi seçin</h3><p>Teslim yerini, alış ve iade gününü yazın. Karar veremediyseniz “Fark etmez” deyin.</p></li>
+        <li><h3>Aracı ve tarihi seçin</h3><p>Alış ve iade gününü yazın, listeden aracı seçin. Karar veremediyseniz “Fark etmez” deyin.</p></li>
         <li><h3>Fiyatı WhatsApp’tan alın</h3><p>Mesajınız hazır açılır, siz yalnızca gönderirsiniz. Uygun aracı ve fiyatı yazarız.</p></li>
-        <li><h3>Anahtarı teslim alın</h3><p>Aracı seçtiğiniz teslim yerinde alıp yola çıkın.</p></li>
+        <li><h3>Anahtarı teslim alın</h3><p>Anlaştığımız gün aracınızı alıp yola çıkın.</p></li>
       </ol>
       <div class="corp">
         <div><h3>Şirketler için filo kiralama</h3><p>Nakdiniz ve kredi limitiniz işinizde kalır. Bütün araçlar için ayda tek fatura kesilir, kira bedelini gider gösterebilirsiniz.</p></div>
-        <a class="btn btn--black" data-wa="Merhaba, şirketimiz için filo kiralama teklifi almak istiyoruz. Araç sayısı: " href="tel:+905418062327">Filo teklifi iste</a>
+        <a class="btn btn--yellow" data-wa="Merhaba, şirketimiz için filo kiralama teklifi almak istiyoruz. Araç sayısı: " href="tel:+905418062327">Filo teklifi iste</a>
       </div>
-    </div>
-  </section>
-
-  <section class="section deliver" id="transfer" aria-labelledby="transfer-b">
-    <video muted loop playsinline preload="none" poster="assets/video/yol.jpg" aria-hidden="true"><source src="assets/video/yol.mp4" type="video/mp4"></video>
-    <div class="wrap deliver__in">
-      <div>
-        <h2 id="transfer-b">Havalimanı ve şehirlerarası transfer</h2>
-        <p>Kaç kişi olduğunuzu yazın; uygun aracı ve eğitimli sürücüyü biz ayarlayalım.</p>
-        <ul class="stops"><li>Merzifon Havalimanı</li><li>Samsun Havalimanı</li><li>Tokat</li><li>Çorum</li><li>Yozgat</li><li>Ordu</li></ul>
-        <a class="btn btn--yellow" data-wa="Merhaba, transfer hizmeti için bilgi almak istiyorum. Nereden/nereye: , Kişi sayısı: " href="tel:+905418062327">Transfer için yaz</a>
-      </div>
-      <svg class="map" viewBox="0 0 700 450" role="img" aria-label="Transfer yapılan noktalar: Merzifon Havalimanı, Samsun Havalimanı, Tokat, Çorum, Yozgat ve Ordu">
-        <g class="map__r"><path pathLength="1" style="--i:0" d="M385 199 Q290 150 183 158"/><path pathLength="1" style="--i:1" d="M385 199 Q406 124 385 50"/><path pathLength="1" style="--i:2" d="M385 199 Q371 244 383 290"/><path pathLength="1" style="--i:3" d="M385 199 Q225 171 73 230"/><path pathLength="1" style="--i:4" d="M385 199 Q185 260 45 416"/><path pathLength="1" style="--i:5" d="M385 199 Q523 195 639 119"/></g><g class="map__s"><circle cx="183" cy="158" r="7"/><text x="183" y="140" text-anchor="middle">Merzifon Havalimanı</text><circle cx="385" cy="50" r="7"/><text x="385" y="32" text-anchor="middle">Samsun Havalimanı</text><circle cx="383" cy="290" r="7"/><text x="399" y="298" text-anchor="start">Tokat</text><circle cx="73" cy="230" r="7"/><text x="73" y="264" text-anchor="middle">Çorum</text><circle cx="45" cy="416" r="7"/><text x="63" y="424" text-anchor="start">Yozgat</text><circle cx="639" cy="119" r="7"/><text x="639" y="153" text-anchor="middle">Ordu</text></g>
-        <g class="map__h"><circle cx="385" cy="199" r="12"/><text x="407" y="185">Erbaa</text></g>
-      </svg>
     </div>
   </section>
 

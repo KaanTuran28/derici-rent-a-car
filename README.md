@@ -1,6 +1,6 @@
 # Derici Rent A Car, Tokat Erbaa
 
-Tokat Erbaa’da araç kiralama, filo kiralama ve havalimanı transferi yapan Derici Rent A Car'ın web sitesi.
+Tokat Erbaa’da araç kiralama ve filo kiralama yapan Derici Rent A Car'ın web sitesi.
 
 Tek sayfalık statik bir sitedir (HTML, CSS, JavaScript). Derleme adımı, sunucu tarafı kod ya da veritabanı yoktur. Vercel'de ve PHP/Apache/Nginx çalıştıran her hosting panelinde aynı dosyalarla çalışır.
 
@@ -9,9 +9,9 @@ Tek sayfalık statik bir sitedir (HTML, CSS, JavaScript). Derleme adımı, sunuc
 ```
 index.html          Sayfanın tamamı
 style.css           Tasarım
-script.js           Kiralama formu, WhatsApp bağlantıları, transfer videosu ve haritası
+script.js           Kiralama formu, WhatsApp bağlantıları, giriş videosu
 vercel.json         Vercel önbellek ve güvenlik başlıkları
-assets/video/       Transfer bölümünün videosu + kapak görseli
+assets/video/       Girişteki yol videosu + kapak görseli
 assets/img/araclar/ Araç fotoğrafları (WebP, şeffaf arka plan)
 assets/img/marka/   Amblem ve favicon
 assets/img/og-erbaa.jpg Paylaşım önizleme görseli
