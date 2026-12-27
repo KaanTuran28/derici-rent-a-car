@@ -18,11 +18,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="film.css">
 </head>
 <body data-whatsapp="905418062327">
 <a class="skip" href="#araclar">Araçlara geç</a>
 
-<header class="top">
+<header class="top top--film">
   <div class="wrap top__in">
     <a class="brand" href="#"><span class="brand__mark"><img src="assets/img/marka/amblem.png" alt="" width="102" height="102"></span><span class="brand__name">Derici Rent A Car</span></a>
     <nav class="nav" id="nav" aria-label="Ana menü">
@@ -34,22 +35,30 @@
 </header>
 
 <main>
-  <section class="hero" aria-labelledby="baslik">
-    <video id="girisVideo" muted loop playsinline preload="auto" poster="assets/video/giris.jpg" aria-hidden="true"><source src="assets/video/giris.mp4" type="video/mp4"></video>
-    <div class="wrap hero__copy">
-      <h1 id="baslik">Erbaa’da kiralık araç</h1>
-      <p>Günlük, haftalık, aylık ya da yıllık kiralayın. Tarihinizi seçin, fiyatı WhatsApp’tan alın.</p>
+  <section class="film" id="film" aria-labelledby="baslik">
+    <div class="film__sahne">
+      <canvas id="filmTuval" aria-hidden="true"></canvas>
+      <div class="film__yazi film__yazi--ilk" data-bas="-1" data-son="0.5">
+        <h1 id="baslik">Erbaa’da kiralık araç</h1>
+        <p>Günlük, haftalık, aylık ya da yıllık kiralayın.</p>
+      </div>
+      <div class="film__yazi film__yazi--sol" data-bas="0.8" data-son="1.4"><h2>Gideceğiniz yer belli.</h2><p>Alış ve iade gününüzü seçin.</p></div>
+      <div class="film__yazi film__yazi--sol" data-bas="1.7" data-son="2.3"><h2>Anahtar bizde.</h2><p>Fiyatı WhatsApp’tan yazalım.</p></div>
+      <div class="film__yazi film__yazi--sol film__yazi--alt" data-bas="2.75" data-son="3.25"><h2>Aracınızı ayıralım.</h2><p>Fiat Egea’dan Range Rover’a 10 araç.</p></div>
+      <div class="film__yazi film__yazi--ust" data-bas="3.75" data-son="4.25"><h2>Direksiyona geçin.</h2></div>
+      <div class="film__yazi film__yazi--ust" data-bas="4.65" data-son="9"><h2>Yol sizin.</h2></div>
+      <a class="film__gec" href="#form">Doğrudan fiyat al</a>
     </div>
-    <button class="durdur" id="durdur" type="button" aria-label="Videoyu durdur"></button>
-    <div class="hero__road">
-      <form class="wrap book" id="form" novalidate aria-label="Araç kiralama formu">
+  </section>
+
+  <section class="kirala" aria-label="Fiyat al">
+    <form class="wrap book" id="form" novalidate aria-label="Araç kiralama formu">
         <label><span>Alış tarihi</span><input type="date" name="alis" required></label>
         <label><span>İade tarihi</span><input type="date" name="iade" required></label>
         <label class="book__arac"><span>Araç</span><select name="arac"><option value="">Fark etmez</option><option>Fiat Egea</option><option>Renault Megane</option><option>Hyundai Elantra</option><option>Renault Clio 5</option><option>BMW 320d</option><option>Renault Clio</option><option>Honda Civic</option><option>Range Rover</option><option>Kia Rio</option><option>Volkswagen Golf</option></select></label>
         <button class="btn btn--wa" type="submit">WhatsApp’tan fiyat al</button>
         <p class="book__err" id="hata" role="alert"></p>
       </form>
-    </div>
   </section>
 
   <section class="section" id="araclar" aria-labelledby="araclar-b">
@@ -153,8 +162,9 @@
   </section>
 </main>
 
-<footer class="foot"><div class="wrap"><span class="brand"><span class="brand__mark"><img src="assets/img/marka/amblem.png" alt="" width="102" height="102"></span><span class="brand__name">Derici Rent A Car</span></span><small>Yol videosu: Andreas Berget, Pexels</small></div></footer>
+<footer class="foot"><div class="wrap"><span class="brand"><span class="brand__mark"><img src="assets/img/marka/amblem.png" alt="" width="102" height="102"></span><span class="brand__name">Derici Rent A Car</span></span><small>Giriş filmi temsilidir, yapay zekâyla hazırlandı.</small></div></footer>
 <div class="dock"><a class="btn btn--black" href="tel:+905418062327">Ara</a><a class="btn btn--wa" data-wa="Merhaba, araç kiralamak istiyorum." href="tel:+905418062327">WhatsApp</a></div>
 <script src="script.js"></script>
+<script src="film.js"></script>
 </body>
 </html>

@@ -44,22 +44,3 @@ $$('[data-sec]').forEach((b) => b.addEventListener('click', () => {
   form.scrollIntoView({ block: 'center' });
   form.alis.focus({ preventScroll: true });
 }));
-
-/* giriş videosu: ekrandayken oynar, düğmeyle durur; "hareketi azalt" açıksa durur halde başlar */
-const video = document.getElementById('girisVideo');
-const durdur = document.getElementById('durdur');
-let durdu = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let gorunur = true;
-function videoyuUygula() {
-  if (durdu || !gorunur) video.pause();
-  else {
-    const p = video.play();
-    /* pil tasarrufu gibi nedenlerle tarayıcı izin vermezse kapak resmi kalır, düğme "oynat" olur */
-    if (p) p.catch((e) => { if (e.name === 'NotAllowedError') { durdu = true; videoyuUygula(); } });
-  }
-  durdur.classList.toggle('durdu', durdu);
-  durdur.setAttribute('aria-label', durdu ? 'Videoyu oynat' : 'Videoyu durdur');
-}
-durdur.addEventListener('click', () => { durdu = !durdu; videoyuUygula(); });
-video.muted = true;
-new IntersectionObserver(([g]) => { gorunur = g.isIntersecting; videoyuUygula(); }).observe(video);

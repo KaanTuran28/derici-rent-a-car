@@ -1,0 +1,33 @@
+/* Giriş filmi: uzun bölüm, içinde ekrana yapışan sahne. Yükseklik = filmin kaydırma uzunluğu. */
+.film { position:relative; height:620vh; margin-top:-72px; background:var(--asfalt); color:#fff; }
+.film__sahne { position:-webkit-sticky; position:sticky; top:0; height:100vh; height:100lvh; overflow:hidden; }
+.film canvas { position:absolute; top:0; left:0; display:block; width:100%; height:100%; background:var(--asfalt); }
+.film__sahne::after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; pointer-events:none; background:linear-gradient(180deg,rgba(17,21,26,.55) 0,rgba(17,21,26,0) 26%,rgba(17,21,26,0) 62%,rgba(17,21,26,.6) 100%); }
+.film__yazi { position:absolute; z-index:1; left:max(1.25rem,calc((100vw - 1240px)/2)); right:1.25rem; will-change:transform,opacity; text-shadow:0 2px 28px rgba(17,21,26,.55); }
+.film__yazi:not(.film__yazi--ilk) { visibility:hidden; }
+.film__yazi h2 { font-size:clamp(2.8rem,6.4vw,6rem); }
+.film__yazi p { margin-top:.8rem; font-size:clamp(1.1rem,1.6vw,1.4rem); font-weight:600; text-wrap:balance; }
+.film__yazi--ilk { top:50%; margin-top:-7rem; left:1.25rem; text-align:center; }
+.film__yazi--ilk h1 { font-size:clamp(3.4rem,min(11vw,22vh),11rem); line-height:.86; }
+.film__yazi--sol { top:30%; max-width:28rem; }
+.film__yazi--alt { top:auto; bottom:12%; }
+.film__yazi--ust { top:17%; left:1.25rem; text-align:center; }
+.film__gec { position:absolute; z-index:2; right:max(1.25rem,calc((100vw - 1240px)/2)); bottom:1.75rem; display:inline-flex; align-items:center; min-height:3rem; padding:.65rem 1.3rem; border-radius:var(--r); background:var(--sari); color:var(--asfalt); font-weight:700; text-decoration:none; }
+.film__gec:hover { background:#FFD062; } .film :focus-visible { outline-color:var(--sari); }
+
+.top { transition:background-color .25s; } .top--film { background:rgba(17,21,26,0); }
+.nav.is-open { background:var(--asfalt); }
+
+/* form, filmin son karesinin üstüne doğru biner */
+.kirala { position:relative; z-index:3; padding-bottom:0; background:linear-gradient(180deg,transparent 0,transparent 50%,var(--acik) 50%); margin-top:-3.6rem; }
+.kirala .book { box-shadow:0 14px 40px rgba(17,21,26,.18); }
+
+@media (max-width:1000px) { .kirala { margin-top:-6rem; } }
+@media (max-width:700px) {
+  .film { height:520vh; }
+  .film__yazi--sol { top:16%; } .film__yazi--alt { top:16%; bottom:auto; }
+  .film__yazi--ilk { margin-top:-9rem; } .film__yazi--ilk h1 { font-size:clamp(3.6rem,21vw,6.4rem); }
+  .film__yazi--ust[data-bas="3.75"] { top:66%; } /* dikiz aynasının üstüne binmesin */
+  .film__gec { display:none; } /* altta sabit Ara / WhatsApp çubuğu var */
+}
+@media (prefers-reduced-motion:reduce) { .film { height:100vh; } .film__yazi:not(.film__yazi--ilk),.film__gec { display:none; } }
