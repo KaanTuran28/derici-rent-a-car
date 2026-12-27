@@ -34,7 +34,7 @@ a { color:inherit; } button,input,select { font:inherit; color:inherit; }
 
 /* giriş: yolda giden araç videosu + kiralama formu */
 .hero { position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; min-height:max(600px,calc(100vh - 72px)); min-height:max(600px,calc(100svh - 72px)); color:#fff; background:var(--asfalt); }
-.hero > video { position:absolute; top:0; right:0; bottom:0; left:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:52% 100%; }
+.hero > video { position:absolute; top:0; right:0; bottom:0; left:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:50% 50%; }
 .hero::before { content:""; position:absolute; top:0; right:0; bottom:0; left:0; z-index:-1; background:linear-gradient(180deg,rgba(17,21,26,.72) 0%,rgba(17,21,26,.42) 34%,rgba(17,21,26,0) 55%,rgba(17,21,26,.6) 100%); }
 .hero__copy { padding-top:clamp(1.5rem,6vh,4rem); text-align:center; }
 .hero h1 { font-size:clamp(3.4rem,min(10.5vw,18vh),9.5rem); line-height:.88; }

@@ -10,7 +10,7 @@
 <meta property="og:title" content="Derici Rent A Car | Tokat Erbaa Araç Kiralama">
 <meta property="og:description" content="Erbaa’da günlük, haftalık, aylık ve yıllık araç kiralama.">
 <meta property="og:image" content="https://derici-rent-a-car-puce.vercel.app/assets/img/og-erbaa.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","name":"Derici Rent A Car","telephone":"+905418062327","email":"info@amasyarentacar.net","address":{"@type":"PostalAddress","streetAddress":"Şamlar Mah. Zübeyde Hanım Cad. No: 33/A","addressLocality":"Amasya","addressCountry":"TR"},"areaServed":"Erbaa, Tokat"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"AutoRental","name":"Derici Rent A Car","telephone":"+905418062327","email":"info@amasyarentacar.net","address":{"@type":"PostalAddress","addressLocality":"Erbaa","addressRegion":"Tokat","addressCountry":"TR"},"areaServed":"Erbaa, Tokat"}</script>
 <meta name="theme-color" content="#1B2026">
 <link rel="icon" type="image/png" href="assets/img/marka/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,12 +18,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="film.css">
 </head>
 <body data-whatsapp="905418062327">
 <a class="skip" href="#araclar">Araçlara geç</a>
 
-<header class="top top--film">
+<header class="top">
   <div class="wrap top__in">
     <a class="brand" href="#"><span class="brand__mark"><img src="assets/img/marka/amblem.png" alt="" width="102" height="102"></span><span class="brand__name">Derici Rent A Car</span></a>
     <nav class="nav" id="nav" aria-label="Ana menü">
@@ -35,30 +34,22 @@
 </header>
 
 <main>
-  <section class="film" id="film" aria-labelledby="baslik">
-    <div class="film__sahne">
-      <canvas id="filmTuval" aria-hidden="true"></canvas>
-      <div class="film__yazi film__yazi--ilk" data-bas="-1" data-son="0.5">
-        <h1 id="baslik">Erbaa’da kiralık araç</h1>
-        <p>Günlük, haftalık, aylık ya da yıllık kiralayın.</p>
-      </div>
-      <div class="film__yazi film__yazi--sol" data-bas="0.8" data-son="1.4"><h2>Gideceğiniz yer belli.</h2><p>Alış ve iade gününüzü seçin.</p></div>
-      <div class="film__yazi film__yazi--sol" data-bas="1.7" data-son="2.3"><h2>Anahtar bizde.</h2><p>Fiyatı WhatsApp’tan yazalım.</p></div>
-      <div class="film__yazi film__yazi--sol film__yazi--alt" data-bas="2.75" data-son="3.25"><h2>Aracınızı ayıralım.</h2><p>Fiat Egea’dan Range Rover’a 10 araç.</p></div>
-      <div class="film__yazi film__yazi--ust" data-bas="3.75" data-son="4.25"><h2>Direksiyona geçin.</h2></div>
-      <div class="film__yazi film__yazi--ust" data-bas="4.65" data-son="9"><h2>Yol sizin.</h2></div>
-      <a class="film__gec" href="#form">Doğrudan fiyat al</a>
+  <section class="hero" aria-labelledby="baslik">
+    <video id="girisVideo" muted loop playsinline preload="auto" data-genis="assets/video/film" data-dik="assets/video/film-dik" aria-hidden="true"></video>
+    <div class="wrap hero__copy">
+      <h1 id="baslik">Erbaa’da kiralık araç</h1>
+      <p>Günlük, haftalık, aylık ya da yıllık kiralayın. Tarihinizi seçin, fiyatı WhatsApp’tan alın.</p>
     </div>
-  </section>
-
-  <section class="kirala" aria-label="Fiyat al">
-    <form class="wrap book" id="form" novalidate aria-label="Araç kiralama formu">
+    <button class="durdur" id="durdur" type="button" aria-label="Videoyu durdur"></button>
+    <div class="hero__road">
+      <form class="wrap book" id="form" novalidate aria-label="Araç kiralama formu">
         <label><span>Alış tarihi</span><input type="date" name="alis" required></label>
         <label><span>İade tarihi</span><input type="date" name="iade" required></label>
         <label class="book__arac"><span>Araç</span><select name="arac"><option value="">Fark etmez</option><option>Fiat Egea</option><option>Renault Megane</option><option>Hyundai Elantra</option><option>Renault Clio 5</option><option>BMW 320d</option><option>Renault Clio</option><option>Honda Civic</option><option>Range Rover</option><option>Kia Rio</option><option>Volkswagen Golf</option></select></label>
         <button class="btn btn--wa" type="submit">WhatsApp’tan fiyat al</button>
         <p class="book__err" id="hata" role="alert"></p>
       </form>
+    </div>
   </section>
 
   <section class="section" id="araclar" aria-labelledby="araclar-b">
@@ -154,10 +145,10 @@
         <dl class="cinfo">
           <div><dt>Sabit hat</dt><dd><a href="tel:+903582120510">0358 212 05 10</a><br><a href="tel:+903582220034">0358 222 00 34</a></dd></div>
           <div><dt>E-posta</dt><dd><a href="mailto:info@amasyarentacar.net">info@amasyarentacar.net</a></dd></div>
-          <div><dt>Adres</dt><dd>Şamlar Mah. Zübeyde Hanım Cad. No: 33/A, Amasya</dd></div>
+          <div><dt>Konum</dt><dd>Erbaa, Tokat</dd></div>
         </dl>
       </div>
-      <iframe title="Haritada konum" loading="lazy" src="https://maps.google.com/maps?q=%C5%9Eamlar%20Mah.%20Z%C3%BCbeyde%20Han%C4%B1m%20Cad.%20No%3A33%20Amasya&amp;z=16&amp;output=embed"></iframe>
+      <iframe title="Haritada Erbaa, Tokat" loading="lazy" src="https://maps.google.com/maps?q=Erbaa%2C%20Tokat&amp;z=13&amp;output=embed"></iframe>
     </div>
   </section>
 </main>
@@ -165,6 +156,5 @@
 <footer class="foot"><div class="wrap"><span class="brand"><span class="brand__mark"><img src="assets/img/marka/amblem.png" alt="" width="102" height="102"></span><span class="brand__name">Derici Rent A Car</span></span><small>Giriş filmi temsilidir, yapay zekâyla hazırlandı.</small></div></footer>
 <div class="dock"><a class="btn btn--black" href="tel:+905418062327">Ara</a><a class="btn btn--wa" data-wa="Merhaba, araç kiralamak istiyorum." href="tel:+905418062327">WhatsApp</a></div>
 <script src="script.js"></script>
-<script src="film.js"></script>
 </body>
 </html>
