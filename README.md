@@ -9,9 +9,9 @@ Tek sayfalık statik bir sitedir (HTML, CSS, JavaScript). Derleme adımı, sunuc
 ```
 index.html          Sayfanın tamamı
 style.css           Tasarım
-script.js           Kiralama formu, WhatsApp bağlantıları, giriş videosu
+script.js           Kiralama formu, WhatsApp bağlantıları
 vercel.json         Vercel önbellek ve güvenlik başlıkları
-assets/video/       Girişteki yol videosu + kapak görseli
+assets/img/giris.webp Girişteki fotoğraf
 assets/img/araclar/ Araç fotoğrafları (WebP, şeffaf arka plan)
 assets/img/marka/   Amblem ve favicon
 assets/img/og-erbaa.jpg Paylaşım önizleme görseli
@@ -36,7 +36,7 @@ assets/img/og-erbaa.jpg Paylaşım önizleme görseli
 
 ## Görsel kaynakları
 
-- Videolar Pexels lisansıyla kullanılmıştır: yol videosu **Andreas Berget**.
+- Giriş görseli yapay zekâyla hazırlanmıştır, temsilidir.
 - Araç fotoğrafları ve logo firmanın önceki web sitesinden alınmıştır.
 
 Firma bilgileri, logo ve araç fotoğrafları Derici Rent A Car'a aittir. Bu repo açık kaynak lisansıyla paylaşılmamıştır.
